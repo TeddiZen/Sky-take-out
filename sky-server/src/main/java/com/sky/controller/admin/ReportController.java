@@ -8,6 +8,7 @@ import com.sky.vo.SalesTop10ReportVO;
 import com.sky.vo.TurnoverReportVO;
 import com.sky.vo.UserReportVO;
 import io.swagger.annotations.Api;
+import io.swagger.annotations.ApiOperation;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import javax.servlet.http.HttpServletResponse;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -35,6 +37,7 @@ public class ReportController {
      * @return 营业额数据
      */
     @GetMapping("/turnoverStatistics")
+    @ApiOperation("查询营业额数据")
     public Result<TurnoverReportVO> getTurnoverStatistics(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
                                                           @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询营业额数据，时间范围：{} - {}", begin, end);
@@ -50,6 +53,7 @@ public class ReportController {
      * @return 用户统计接口数据
      */
     @GetMapping("/userStatistics")
+    @ApiOperation("查询用户统计接口")
     public Result<UserReportVO> getUserStatistics(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
                                                   @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询用户统计接口数据，时间范围：{} - {}", begin, end);
@@ -66,6 +70,7 @@ public class ReportController {
      * @return 订单统计接口数据
      */
     @GetMapping("/ordersStatistics")
+    @ApiOperation("查询订单统计接口")
     public Result<OrderReportVO> getOrderStatistics(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
                                                    @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询订单统计接口数据，时间范围：{} - {}", begin, end);
@@ -82,11 +87,22 @@ public class ReportController {
      * @return 销量排名top10接口数据
      */
     @GetMapping("/top10")
+    @ApiOperation("查询销量排名top10接口")
     public Result<SalesTop10ReportVO> getSalesRankingTop10(@RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate begin,
                                                            @RequestParam @DateTimeFormat(pattern = "yyyy-MM-dd") LocalDate end) {
         log.info("查询销量排名top10接口数据，时间范围：{} - {}", begin, end);
         SalesTop10ReportVO salesTop10ReportVO = reportService.getSalesRankingTop10(begin, end);
         log.info("销量排名top10接口数据：{}", salesTop10ReportVO);
         return Result.success(salesTop10ReportVO);
+    }
+
+    /**
+     * 导出运营数据报表
+     * @param response
+     */
+    @GetMapping("/export")
+    @ApiOperation("导出运营数据报表")
+    public void export(HttpServletResponse response){
+        reportService.exportBusinessData(response);
     }
 }
