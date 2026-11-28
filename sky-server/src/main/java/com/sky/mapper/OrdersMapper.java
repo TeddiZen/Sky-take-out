@@ -94,4 +94,12 @@ public interface OrdersMapper {
      * @return 订单ID列表
      */
     List<Long> selectOrderIdsByCondition(Map<String, Object> map);
+
+    /**
+     * 根据订单状态以及begin时间范围查询订单数
+     * @param map 订单状态以及begin时间范围
+     * @return 订单数
+     */
+    @Select("select count(*) from orders where status = #{status} and order_time >= #{begin}")
+    Integer countByMap(Map<String, Object> map);
 }

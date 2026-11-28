@@ -50,4 +50,13 @@ public interface UserMapper {
      */
     @Select("select count(*) from user where create_time < #{beginTime}")
     int selectCountByBegin(LocalDateTime beginTime);
+
+
+    /**
+     * 查询用户在beginTime后的新增数量
+     * @param begin 开始时间
+     * @return 用户新增数量
+     */
+    @Select("select count(*) from user where create_time >= #{begin}")
+    Integer sumTodayUser(LocalDateTime begin);
 }
